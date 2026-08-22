@@ -1,0 +1,13 @@
+.git
+.gitignore
+.DS_Store
+node_modules
+vendor
+out/
+dist/
+hall-vh.log
+run.log
+test.log
+build.log
+vet.log
+container.log

@@ -1,0 +1,11 @@
+{
+  "name": "n-GaAs Hall bar",
+  "material": "n-GaAs",
+  "current": 0.010,
+  "field": 0.500,
+  "thickness": 5e-4,
+  "density": 1e21,
+  "type": "n",
+  "width": 2e-3,
+  "conductivity": 1e4
+}

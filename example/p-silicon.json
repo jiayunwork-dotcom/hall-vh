@@ -1,0 +1,9 @@
+{
+  "name": "p-Si Hall bar",
+  "material": "p-Si",
+  "current": 0.020,
+  "field": 0.300,
+  "thickness": 1e-3,
+  "density": 5e21,
+  "type": "p"
+}
