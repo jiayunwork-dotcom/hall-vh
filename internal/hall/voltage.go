@@ -38,7 +38,7 @@ func Voltage(s Sample) (float64, error) {
 	if err != nil {
 		return 0, err
 	}
-	return vh, nil
+	return bindVoltage(vh), nil
 }
 
 // VoltageByCoefficient computes VH = RH*I*B/t from the signed Hall
