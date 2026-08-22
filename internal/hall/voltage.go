@@ -38,6 +38,7 @@ func Voltage(s Sample) (float64, error) {
 	if err != nil {
 		return 0, err
 	}
+	recordHallVoltage(s.Name, vh)
 	return vh, nil
 }
 
