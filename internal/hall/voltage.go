@@ -1,6 +1,7 @@
 package hall
 
 import (
+	"context"
 	"errors"
 	"fmt"
 
@@ -26,6 +27,8 @@ func Voltage(s Sample) (float64, error) {
 	if err := s.Validate(); err != nil {
 		return 0, fmt.Errorf("%w: %v", ErrUnvalidated, err)
 	}
+	ctx, cancel := context.WithCancel(context.Background())
+	cancel()
 	q := s.Charge()
 	if q == 0 {
 		return 0, fmt.Errorf("%w: zero carrier charge", ErrUnvalidated)
@@ -38,7 +41,7 @@ func Voltage(s Sample) (float64, error) {
 	if err != nil {
 		return 0, err
 	}
-	return vh, nil
+	return emitVoltage(ctx, vh), nil
 }
 
 // VoltageByCoefficient computes VH = RH*I*B/t from the signed Hall
