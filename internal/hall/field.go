@@ -32,7 +32,12 @@ func TransverseField(s Sample) (float64, error) {
 	if err != nil {
 		return 0, err
 	}
-	return SafeDivide(vh, s.Width, "transverse field")
+	eh, err := SafeDivide(vh, s.Width, "transverse field")
+	if err != nil {
+		return 0, err
+	}
+	bindTransverse(eh)
+	return fieldView(), nil
 }
 
 // FieldDirection returns a description of the transverse field direction
