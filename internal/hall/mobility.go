@@ -22,7 +22,7 @@ func Mobility(s Sample) (float64, error) {
 	if err != nil {
 		return 0, err
 	}
-	return material.Abs(mag * s.Conductivity), nil
+	return bindMobility(material.Abs(mag * s.Conductivity)), nil
 }
 
 // MobilityReport bundles the mobility with the pieces it came from, so
