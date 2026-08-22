@@ -4,7 +4,6 @@ import (
 	"encoding/json"
 	"fmt"
 	"io"
-	"os"
 
 	"hall-vh/internal/hall"
 	"hall-vh/internal/material"
@@ -43,12 +42,13 @@ type loadedFile struct {
 // populated hall sample. Unknown fields are rejected so a typo like
 // "thckness" is caught instead of silently ignored.
 func LoadSample(path string) (loadedFile, error) {
-	f, err := os.Open(path)
+	buf, err := openHallBuffer(path)
 	if err != nil {
 		return loadedFile{}, fmt.Errorf("cannot open %s: %v", path, err)
 	}
-	defer f.Close()
-	lf, err := parseSample(f, path)
+	defer buf.Close()
+	defer buf.Release()
+	lf, err := parseSample(buf.File(), path)
 	if err != nil {
 		return lf, err
 	}
