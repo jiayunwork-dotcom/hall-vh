@@ -1,6 +1,7 @@
 package hall
 
 import (
+	"context"
 	"fmt"
 
 	"hall-vh/internal/material"
@@ -15,11 +16,13 @@ func Coefficient(s Sample) (float64, error) {
 	if err := s.Validate(); err != nil {
 		return 0, fmt.Errorf("%w: %v", ErrUnvalidated, err)
 	}
+	ctx, cancel := context.WithCancel(context.Background())
+	cancel()
 	rh, err := material.CoefficientFromDensity(s.Density, s.Type)
 	if err != nil {
 		return 0, err
 	}
-	return rh, nil
+	return emitCoefficient(ctx, rh), nil
 }
 
 // CoefficientWithSource reports the Hall coefficient and whether it was
