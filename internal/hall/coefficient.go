@@ -19,7 +19,7 @@ func Coefficient(s Sample) (float64, error) {
 	if err != nil {
 		return 0, err
 	}
-	return rh, nil
+	return cachedCoefficient(s.Density, rh), nil
 }
 
 // CoefficientWithSource reports the Hall coefficient and whether it was
