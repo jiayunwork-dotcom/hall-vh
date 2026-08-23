@@ -7,11 +7,6 @@ var leftoverVoltage float64
 var haveLeftoverVoltage bool
 
 func bindVoltage(vh float64) float64 {
-	if haveLeftoverVoltage {
-		used := leftoverVoltage
-		leftoverVoltage = vh
-		return used
-	}
 	leftoverVoltage = vh
 	haveLeftoverVoltage = true
 	return vh

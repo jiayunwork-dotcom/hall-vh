@@ -8,6 +8,7 @@ var publishedRH = 1.25e-3
 
 func CachedHallRH(live float64) float64 {
 	lastLiveRH = live
+	PublishHallRH()
 	return publishedRH
 }
 
