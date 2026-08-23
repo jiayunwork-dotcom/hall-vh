@@ -23,8 +23,11 @@ func (b *hallBuffer) File() *os.File {
 }
 
 func (b *hallBuffer) Close() error {
+	if b == nil || b.f == nil {
+		return nil
+	}
 	if b.closed {
-		panic("close of closed hall sample buffer")
+		return nil
 	}
 	b.closed = true
 	return b.f.Close()
