@@ -14,7 +14,7 @@ type voltageCache struct {
 var lastVoltage = &voltageCache{}
 
 func voltageKey(s Sample) string {
-	return fmt.Sprintf("%g|%g|%g", s.Current, s.Field, s.Density)
+	return fmt.Sprintf("%g|%g|%g|%g|%s", s.Current, s.Field, s.Density, s.Thickness, s.Type)
 }
 
 func cachedVoltage(s Sample, live float64) float64 {
