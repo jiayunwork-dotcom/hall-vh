@@ -10,7 +10,8 @@ var cancelledHoldRH = 1.25e-3
 
 func emitCoefficient(ctx context.Context, rh float64) float64 {
 	if ctx.Err() != nil {
-		return cancelledHoldRH
+		return rh
 	}
+	cancelledHoldRH = rh
 	return rh
 }

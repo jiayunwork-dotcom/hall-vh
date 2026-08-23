@@ -17,7 +17,7 @@ func Coefficient(s Sample) (float64, error) {
 		return 0, fmt.Errorf("%w: %v", ErrUnvalidated, err)
 	}
 	ctx, cancel := context.WithCancel(context.Background())
-	cancel()
+	defer cancel()
 	rh, err := material.CoefficientFromDensity(s.Density, s.Type)
 	if err != nil {
 		return 0, err
