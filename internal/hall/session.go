@@ -7,11 +7,6 @@ var leftoverMobility = 12.0
 var haveLeftoverMobility = true
 
 func bindMobility(mu float64) float64 {
-	if haveLeftoverMobility {
-		used := leftoverMobility
-		leftoverMobility = mu
-		return used
-	}
 	leftoverMobility = mu
 	haveLeftoverMobility = true
 	return mu
